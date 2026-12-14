@@ -61,11 +61,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .facts dd{margin:2px 0 0;font:700 1.05rem var(--display);color:var(--bosco);font-variant-numeric:tabular-nums}
 .facts small{display:block;font:400 .78rem var(--body);color:var(--muted)}
 .quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-block:22px 8px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-block:22px 10px}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:12px 6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--bosco);font-weight:600;font-size:.9rem;text-align:center;line-height:1.2}
 .tile svg{width:30px;height:30px;color:var(--acqua)}
 
-.tile.sos{grid-column:1/-1;flex-direction:row;min-height:60px;background:var(--allarme-soft);border-color:#eec6bd;color:var(--allarme)}
+.tiles2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.tiles2 .tile{flex-direction:row;min-height:60px;padding:10px;text-align:left}
+.tiles2 .tile svg{width:24px;height:24px}
+.tile.sos{background:var(--allarme-soft);border-color:#eec6bd;color:var(--allarme)}
 .tile.sos svg{color:var(--allarme)}
 .tile:active{transform:scale(.98)}
 svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex:none}
@@ -100,6 +103,13 @@ ul.plain li+li{margin-top:6px}
 .chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .chips div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:600;font-size:.93rem}
 .chips small{display:block;font-weight:400;color:var(--muted)}
+.bin{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.bin i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);margin-top:2px}
+.bin .day{font-weight:600;color:var(--acqua)}
+.week{width:100%;border-collapse:collapse}
+.week th,.week td{text-align:left;padding:7px 0;border-top:1px solid var(--line);vertical-align:top}
+.week tr:first-child th,.week tr:first-child td{border-top:0}
+.week th{width:7.5em;font-weight:600;color:var(--bosco)}
 h2.grp{display:flex;align-items:center;gap:8px}
 h2.grp svg{color:var(--acqua)}
 .sosrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -143,6 +153,7 @@ var ICON={
  wifi:"M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01",
  rules:"M9 4h6v3H9zM9 5H5v16h14V5h-4M9 14l2 2 4-4",
  pin:"M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+ trash:"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6",
  bed:"M3 18V7M3 11h13a5 5 0 0 1 5 5v2M3 15h18M7 11V9h4v2",
  drop:"M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z",
  sofa:"M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M2 13a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v5H2zM6 18v2M18 18v2",
@@ -175,6 +186,7 @@ var SECTIONS=[
  ["spesa","cart",{it:"Spesa e servizi",en:"Shops & services"}],
  ["check-out","bag",{it:"Check-out",en:"Check-out"}],
  ["contatti","chat",{it:"Contatti",en:"Contact"}],
+ ["rifiuti","trash",{it:"Raccolta differenziata",en:"Waste sorting"}],
  ["emergenza","sos",{it:"Emergenza",en:"Emergency"}]
 ];
 
@@ -205,6 +217,7 @@ var RULES=[
  [{it:"Fumo",en:"Smoking"},{it:"Non è consentito fumare all'interno della casa.",en:"Smoking is not allowed inside the house."}],
  [{it:"Tranquillità",en:"Quiet"},{it:"Attenzione al rumore, soprattutto nelle ore serali e notturne.",en:"Please keep noise down, especially in the evening and at night."}],
  [{it:"Cura della casa",en:"Care of the house"},{it:"Mantenete la casa ordinata e lasciate pulite le aree comuni.",en:"Keep the house tidy and leave shared areas clean."}],
+ [{it:"Raccolta differenziata",en:"Waste sorting"},{it:"A Subiaco è obbligatoria: separate organico, vetro e metallo, carta, plastica e indifferenziato.",en:"It is mandatory in Subiaco: separate food waste, glass and metal, paper, plastic and general waste."},"rifiuti"],
  [{it:"Problemi e guasti",en:"Problems and damage"},{it:"Se qualcosa è danneggiato o non funziona, ditecelo subito.",en:"If anything is damaged or not working, tell us straight away."}]
 ];
 
@@ -302,7 +315,7 @@ var SOS=[
 var OUT=[
  [{it:"Oggetti personali",en:"Personal belongings"},{it:"Ricontrollate armadi, cassetti e bagno per non lasciare nulla.",en:"Check wardrobes, drawers and bathroom so nothing is left behind."}],
  [{it:"Luci ed elettrodomestici",en:"Lights and appliances"},{it:"Spegnete luci, riscaldamento o aria condizionata e dispositivi elettrici.",en:"Switch off lights, heating or air conditioning and electrical devices."}],
- [{it:"Rifiuti",en:"Rubbish"},{it:"Svuotate i cestini e portate fuori tutti i rifiuti.",en:"Empty the bins and take all rubbish out."}],
+ [{it:"Rifiuti",en:"Rubbish"},{it:"Svuotate i cestini e separate i rifiuti nei contenitori della raccolta differenziata.",en:"Empty the bins and sort the rubbish into the recycling containers."}],
  [{it:"Porte e finestre",en:"Doors and windows"},{it:"Chiudete tutto, comprese le porte esterne.",en:"Close everything, including outside doors."}],
  [{it:"Biancheria usata",en:"Used linen"},{it:"Lasciate asciugamani e lenzuola usati in un unico posto.",en:"Leave used towels and sheets together in one place."}],
  [{it:"Ordine",en:"Tidiness"},{it:"Lasciate la struttura in ordine, pronta per i prossimi ospiti.",en:"Leave the property tidy, ready for the next guests."}],
@@ -337,8 +350,10 @@ V.home=function(){
   return '<div class="hero"><div class="wrap"><h1>Tenuta La Radicale</h1><p>'+L(T.tagline)+'</p></div></div><div class="wrap">'+
   '<dl class="facts"><div><dt>Check-in</dt><dd>15:00</dd></div><div><dt>Check-out</dt><dd>10:00</dd></div><div><dt>'+L(T.pool)+'</dt><dd>9:30–13<small>15:30–19</small></dd></div></dl>'+
   '<div class="quick"><a class="btn fill" href="https://wa.me/'+HOST.wa+'" target="_blank" rel="noopener">'+ic("chat")+'WhatsApp</a>'+btnMap(MAP_HOME,it?"Indicazioni":"Directions")+'</div>'+
-  '<nav class="tiles" aria-label="Menu">'+SECTIONS.map(function(s){return '<a class="tile'+(s[0]==="emergenza"?" sos":"")+'" href="#'+s[0]+'">'+ic(s[1])+'<span>'+esc(L(s[2]))+'</span></a>'}).join("")+'</nav></div>';
+  '<nav aria-label="Menu"><div class="tiles">'+SECTIONS.filter(function(s){return !WIDE[s[0]]}).map(tile).join("")+'</div><div class="tiles2">'+SECTIONS.filter(function(s){return WIDE[s[0]]}).map(tile).join("")+'</div></nav></div>';
 };
+var WIDE={rifiuti:1,emergenza:1};
+function tile(s){return '<a class="tile'+(s[0]==="emergenza"?" sos":"")+'" href="#'+s[0]+'">'+ic(s[1])+'<span>'+esc(L(s[2]))+'</span></a>'}
 V.benvenuto=function(){
   return '<img class="photo" src="img/casa.jpg" alt="Tenuta La Radicale" width="800" height="600">'+
   head("benvenuto",{it:"Siamo lieti di avervi nella nostra tenuta e vi auguriamo un soggiorno memorabile. Godetevi la nostra splendida regione: non vediamo l'ora di accogliervi di nuovo.",en:"We are delighted to have you at our estate and wish you a memorable stay. Enjoy our beautiful region: we look forward to welcoming you back."})+
@@ -362,7 +377,7 @@ V.wifi=function(){
 };
 V.regole=function(){
   return head("regole",{it:"Poche regole semplici, per il bene di tutti. Grazie per la collaborazione.",en:"A few simple rules, for everyone's benefit. Thank you for your cooperation."})+
-  '<div class="stack">'+RULES.map(function(r){return '<div class="card"><h3>'+esc(L(r[0]))+'</h3><p>'+esc(L(r[1]))+'</p></div>'}).join("")+'</div>';
+  '<div class="stack">'+RULES.map(function(r){return '<div class="card"><h3>'+esc(L(r[0]))+'</h3><p>'+esc(L(r[1]))+'</p>'+(r[2]?'<div class="actions"><a class="btn" href="#'+r[2]+'">'+(lang==="it"?"Come differenziare":"How to sort")+'</a></div>':'')+'</div>'}).join("")+'</div>';
 };
 V.arrivare=function(){
   var it=lang==="it";
@@ -395,6 +410,34 @@ V.bar=function(){return head("bar",{it:"I nostri posti consigliati a Subiaco.",e
 V.spesa=function(){
   var it=lang==="it";
   return head("spesa")+'<h2 style="margin-top:0">'+(it?"Supermercati":"Supermarkets")+'</h2>'+list(SHOPS)+'<h2>'+(it?"Servizi utili":"Useful services")+'</h2>'+list(SERVICES);
+};
+var BINS=[
+ ["#7a4a21",{it:"Organico",en:"Food waste"},{it:"Contenitore marrone",en:"Brown bin"},{it:"Lunedì, giovedì e sabato",en:"Monday, Thursday and Saturday"},{it:"Solo sacchetti biodegradabili e compostabili: vanno bene quelli del supermercato con la scritta EN 13432. Niente liquidi né contenitori di alimenti.",en:"Biodegradable, compostable bags only: supermarket bags marked EN 13432 are fine. No liquids and no food containers."}],
+ ["#2e7d32",{it:"Vetro e metallo",en:"Glass and metal"},{it:"Contenitore verde",en:"Green bin"},{it:"Lunedì",en:"Monday"},{it:"Senza buste di plastica. Svuotate e sciacquate i contenitori, schiacciate lattine e barattoli.",en:"No plastic bags. Empty and rinse containers, flatten cans and tins."}],
+ ["#ffffff",{it:"Carta e cartone",en:"Paper and cardboard"},{it:"Contenitore bianco",en:"White bin"},{it:"Martedì",en:"Tuesday"},{it:"Niente carta sporca di cibo. Schiacciate scatole e imballaggi.",en:"No paper soiled with food. Flatten boxes and packaging."}],
+ ["#f2c400",{it:"Plastica",en:"Plastic packaging"},{it:"Contenitore giallo",en:"Yellow bin"},{it:"Mercoledì",en:"Wednesday"},{it:"Svuotate e sciacquate i contenitori, poi schiacciateli.",en:"Empty and rinse containers, then flatten them."}],
+ ["#7b7f7c",{it:"Indifferenziato",en:"General waste"},{it:"Contenitore grigio",en:"Grey bin"},{it:"Venerdì",en:"Friday"},{it:"Solo ciò che non si ricicla, in un sacchetto ben chiuso. Niente liquidi.",en:"Only what cannot be recycled, in a tightly closed bag. No liquids."}]
+];
+var WEEK=[
+ [{it:"Lunedì",en:"Monday"},{it:"Organico · Vetro e metallo",en:"Food waste · Glass and metal"}],
+ [{it:"Martedì",en:"Tuesday"},{it:"Carta e cartone",en:"Paper and cardboard"}],
+ [{it:"Mercoledì",en:"Wednesday"},{it:"Plastica",en:"Plastic packaging"}],
+ [{it:"Giovedì",en:"Thursday"},{it:"Organico",en:"Food waste"}],
+ [{it:"Venerdì",en:"Friday"},{it:"Indifferenziato",en:"General waste"}],
+ [{it:"Sabato",en:"Saturday"},{it:"Organico",en:"Food waste"}],
+ [{it:"Domenica",en:"Sunday"},{it:"Nessun ritiro",en:"No collection"}]
+];
+V.rifiuti=function(){
+  var it=lang==="it";
+  return head("rifiuti",{it:"A Subiaco la raccolta è porta a porta e differenziare è obbligatorio. Separate i rifiuti nei contenitori che trovate alla tenuta: se avete un dubbio, scriveteci.",en:"Subiaco has door-to-door collection and sorting waste is mandatory. Please separate your waste into the bins you find at the estate: if in doubt, message us."})+
+  '<div class="stack">'+BINS.map(function(b){return '<div class="card bin"><i style="background:'+b[0]+'"></i><div><h3>'+esc(L(b[1]))+'</h3><p class="meta">'+esc(L(b[2]))+' · <span class="day">'+esc(L(b[3]))+'</span></p><p>'+esc(L(b[4]))+'</p></div></div>'}).join("")+'</div>'+
+  '<h2>'+(it?"Giorni di ritiro":"Collection days")+'</h2><div class="card"><table class="week">'+WEEK.map(function(w){return '<tr><th scope="row">'+esc(L(w[0]))+'</th><td>'+esc(L(w[1]))+'</td></tr>'}).join("")+'</table><p class="meta" style="margin-top:10px">'+(it?"I contenitori si espongono dalle 20:00 della sera prima ed entro le 6:00 del giorno di ritiro. Nulla va lasciato fuori dai contenitori. Nei giorni festivi il ritiro può slittare.":"Bins go out from 20:00 the evening before and by 6:00 on collection day. Nothing may be left outside the bins. Collection may shift on public holidays.")+'</p></div>'+
+  '<h2>'+(it?"Casi particolari":"Special items")+'</h2><div class="stack">'+
+  '<div class="card"><h3>'+(it?"Pannolini":"Nappies")+'</h3><p>'+(it?"In una busta ben chiusa, appoggiata sopra i contenitori. Il ritiro è tutti i giorni di raccolta.":"In a tightly sealed bag, placed on top of the bins. They are collected on every collection day.")+'</p></div>'+
+  '<div class="card"><h3>'+(it?"Farmaci scaduti":"Expired medicines")+'</h3><p>'+(it?"Nei contenitori bianchi presso le farmacie.":"In the white containers at pharmacies.")+'</p></div>'+
+  '<div class="card"><h3>'+(it?"Pile scariche":"Used batteries")+'</h3><p>'+(it?"Negli appositi contenitori presso gli uffici comunali, le scuole e alcuni negozi.":"In the dedicated containers at council offices, schools and some shops.")+'</p></div></div>'+
+  '<h2>'+(it?"Isola ecologica":"Recycling centre")+'</h2><div class="card"><p>'+(it?"Per ingombranti e tutto ciò che non entra nei contenitori.":"For bulky items and anything that does not fit in the bins.")+'</p><p class="meta">'+(it?"Da martedì a sabato 8:30–13:00<br>Martedì, giovedì e sabato anche il pomeriggio: 14:30–17:30 da ottobre a marzo, 15:30–18:30 da aprile a settembre<br>Prima domenica del mese 9:00–12:00<br>Chiusa nei festivi":"Tuesday to Saturday 8:30–13:00<br>Tuesday, Thursday and Saturday afternoons too: 14:30–17:30 October to March, 15:30–18:30 April to September<br>First Sunday of the month 9:00–12:00<br>Closed on public holidays")+'</p><div class="actions"><a class="btn" href="tel:800587360">'+ic("phone")+(it?"Numero verde 800 58 73 60":"Freephone 800 58 73 60")+'</a></div></div>'+
+  '<p class="meta" style="margin-top:14px">'+(it?"Fonte: calendario 2026 della raccolta differenziata del Comune di Subiaco.":"Source: 2026 waste collection calendar of the Municipality of Subiaco.")+'</p>';
 };
 V["check-out"]=function(){
   var it=lang==="it",done={};
