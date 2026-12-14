@@ -7,6 +7,8 @@
 <meta name="description" content="Guida di benvenuto per gli ospiti di Tenuta La Radicale, Subiaco.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1c3a30">
+<link rel="icon" type="image/png" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <meta property="og:title" content="Tenuta La Radicale · Guida per gli ospiti">
 <meta property="og:description" content="Wi-Fi, check-in, regole, come arrivare e i nostri consigli su Subiaco.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +54,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* home */
 .hero{position:relative;color:#fff;background:var(--bosco) url(img/panorama.jpg) center/cover}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,58,48,.15),rgba(28,58,48,.82))}
-.hero .wrap{position:relative;padding-block:170px 22px}
+.hero .wrap{position:relative;padding-block:96px 22px}
+.hero .logo{display:block;width:84px;height:84px;border-radius:18px;margin-bottom:14px;border:2px solid rgba(255,255,255,.85)}
 .hero h1{color:#fff;font-size:clamp(2rem,8vw,2.9rem);font-weight:700}
 .hero p{margin-top:6px;font-size:1.05rem;opacity:.95}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;margin-top:16px}
@@ -233,7 +236,7 @@ var ROOMS=[
 var RULES=[
  [{it:"Numero di ospiti",en:"Number of guests"},{it:"Non può superare quello indicato in prenotazione.",en:"It cannot exceed the number stated in your booking."}],
  [{it:"Visitatori",en:"Visitors"},{it:"Non è consentito ospitare persone non indicate in prenotazione, nemmeno per poche ore.",en:"People not included in the booking may not be hosted, not even for a few hours."}],
- [{it:"Piscina",en:"Pool"},{it:"Aperta 9:30–13:00 e 15:30–19:00, sempre in presenza del bagnino.",en:"Open 9:30–13:00 and 15:30–19:00, only when the lifeguard is present."}],
+ [{it:"Piscina",en:"Pool"},{it:"Aperta da maggio a ottobre, 9:30–13:00 e 15:30–19:00, sempre in presenza del bagnino.",en:"Open from May to October, 9:30–13:00 and 15:30–19:00, only when the lifeguard is present."}],
  [{it:"Fumo",en:"Smoking"},{it:"Non è consentito fumare all'interno della casa.",en:"Smoking is not allowed inside the house."}],
  [{it:"Tranquillità",en:"Quiet"},{it:"Attenzione al rumore, soprattutto nelle ore serali e notturne.",en:"Please keep noise down, especially in the evening and at night."}],
  [{it:"Cura della casa",en:"Care of the house"},{it:"Mantenete la casa ordinata e lasciate pulite le aree comuni.",en:"Keep the house tidy and leave shared areas clean."}],
@@ -373,8 +376,8 @@ function kv(label,val){return '<div class="kv"><span>'+esc(label)+'</span><code>
 var V={};
 V.home=function(){
   var it=lang==="it";
-  return '<div class="hero"><div class="wrap"><h1>Tenuta La Radicale</h1><p>'+L(T.tagline)+'</p></div></div><div class="wrap">'+wasteCard()+
-  '<dl class="facts"><div><dt>Check-in</dt><dd>15:00</dd></div><div><dt>Check-out</dt><dd>10:00</dd></div><div><dt>'+L(T.pool)+'</dt><dd>9:30–13<small>15:30–19</small></dd></div></dl>'+
+  return '<div class="hero"><div class="wrap"><img class="logo" src="img/logo.jpg" alt="Logo Tenuta La Radicale" width="84" height="84"><h1>Tenuta La Radicale</h1><p>'+L(T.tagline)+'</p></div></div><div class="wrap">'+wasteCard()+
+  '<dl class="facts"><div><dt>Check-in</dt><dd>15:00</dd></div><div><dt>Check-out</dt><dd>10:00</dd></div><div><dt>'+L(T.pool)+'</dt>'+(poolOpen()?'<dd>9:30–13<small>15:30–19</small></dd>':'<dd>'+(it?"Chiusa":"Closed")+'<small>'+(it?"aperta mag–ott":"open May–Oct")+'</small></dd>')+'</div></dl>'+
   '<div class="quick"><a class="btn fill" href="https://wa.me/'+HOST.wa+'" target="_blank" rel="noopener">'+ic("chat")+'WhatsApp</a>'+btnMap(MAP_HOME,it?"Indicazioni":"Directions")+'</div>'+
   '<nav aria-label="Menu"><h2 class="sec">'+(it?"Il vostro soggiorno":"Your stay")+'</h2><div class="tiles stay">'+pick(STAY)+'</div>'+
   '<h2 class="sec">'+(it?"Nei dintorni":"Around you")+'</h2><div class="tiles near">'+pick(NEAR)+'</div>'+
@@ -384,6 +387,7 @@ V.home=function(){
 var STAY=["benvenuto","check-in","wifi","regole","dotazioni","check-out","contatti"],NEAR=["arrivare","attivita","ristoranti","bar","spesa"];
 function pick(ids){return ids.map(function(id){return tile(SECTIONS.filter(function(s){return s[0]===id})[0])}).join("")}
 var WIDE={emergenza:1};
+function poolOpen(){var m=new Date().getMonth()+1;return m>=5&&m<=10}
 function romeDay(){var d="Mon";try{d=new Date().toLocaleDateString("en-US",{timeZone:"Europe/Rome",weekday:"short"})}catch(e){}var i=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(d);return i<0?0:i}
 function wasteCard(){
   var it=lang==="it",d=romeDay();
@@ -431,7 +435,7 @@ V.dotazioni=function(){
   var it=lang==="it";
   return '<img class="photo" src="img/cucina.jpg" alt="" width="640" height="427">'+head("dotazioni",{it:"Cosa trovate alla tenuta, stanza per stanza. Manca qualcosa o non trovate un oggetto? Scriveteci.",en:"What you will find at the estate, room by room. Something missing, or cannot find an item? Message us."})+
   AMEN.map(function(g,n){return '<h2 class="grp"'+(n?'':' style="margin-top:0"')+'>'+ic(g.i)+esc(L(g.t))+'</h2><div class="chips">'+g.x.map(function(a){return '<div>'+esc(L(a[0]))+(a[1]?'<small>'+esc(L(a[1]))+'</small>':'')+'</div>'}).join("")+'</div>'}).join("")+
-  '<p class="note" style="margin-top:20px">'+(it?"La piscina è aperta 9:30–13:00 e 15:30–19:00, sempre in presenza del bagnino.":"The pool is open 9:30–13:00 and 15:30–19:00, only when the lifeguard is present.")+'</p>'+hostActions();
+  '<p class="note" style="margin-top:20px">'+(it?"La piscina è aperta da maggio a ottobre, 9:30–13:00 e 15:30–19:00, sempre in presenza del bagnino.":"The pool is open from May to October, 9:30–13:00 and 15:30–19:00, only when the lifeguard is present.")+'</p>'+hostActions();
 };
 V.attivita=function(){
   var it=lang==="it";
