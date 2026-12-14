@@ -1,6 +1,6 @@
 // Rende la guida consultabile anche con poca rete: risponde dalla copia salvata
 // e la aggiorna in background appena la connessione lo consente.
-const CACHE = "la-radicale-v12";
+const CACHE = "la-radicale-v13";
 const FILES = ["./", "index.html", "img/panorama.jpg", "img/logo.png", "img/icon-180.png", "img/casa.jpg", "img/soggiorno.jpg",
   "img/camera.jpg", "img/cucina.jpg", "img/veranda.jpg"];
 
