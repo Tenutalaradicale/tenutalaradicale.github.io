@@ -52,7 +52,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* home */
 .hero{position:relative;color:#fff;background:var(--bosco) url(img/panorama.jpg) center/cover}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,58,48,.15),rgba(28,58,48,.82))}
-.hero .wrap{position:relative;padding-block:120px 22px}
+.hero .wrap{position:relative;padding-block:170px 22px}
 .hero h1{color:#fff;font-size:clamp(2rem,8vw,2.9rem);font-weight:700}
 .hero p{margin-top:6px;font-size:1.05rem;opacity:.95}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;margin-top:16px}
@@ -67,14 +67,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .tiles2{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:8px}
 .tiles2 .tile{flex-direction:row;min-height:60px;padding:10px}
-.waste{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:16px;border-radius:var(--r);background:var(--bosco);color:#fff;text-decoration:none}
-.waste>svg{width:28px;height:28px;margin-top:2px}
-.waste>span{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
-.waste b{font:700 1.15rem var(--display)}
-.waste .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.waste .pick span{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;font-weight:600;font-size:.92rem;line-height:1.3}
-.waste .pick i{display:block;font-style:normal;font-weight:400;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;opacity:.8;margin-bottom:2px}
-.waste em{font-style:normal;font-weight:600;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
+.waste{display:flex;gap:10px;align-items:center;margin-top:16px;padding:12px 14px;border-radius:var(--r);background:var(--bosco);color:#fff;text-decoration:none}
+.waste>svg{width:24px;height:24px;flex:none}
+.waste .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-width:0}
+.waste .pick span{font-weight:600;font-size:.92rem;line-height:1.25}
+.waste .pick i{display:block;font-style:normal;font-weight:400;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;opacity:.8;margin-bottom:1px}
+.waste .go{width:20px;height:20px;transform:rotate(180deg);opacity:.85}
+h2.sec{font-size:.78rem;font-family:var(--body);font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:24px 0 10px}
+.tiles.stay{margin-block:0}
+.tiles.stay .tile:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;min-height:60px}
+.tiles.near{grid-template-columns:1fr 1fr;gap:8px;margin-block:0 6px}
+.tiles.near .tile{flex-direction:row;justify-content:flex-start;gap:10px;min-height:52px;padding:8px 12px;text-align:left;font-size:.88rem;background:transparent}
+.tiles.near .tile svg{width:22px;height:22px;flex:none}
+.tiles.near .tile:last-child:nth-child(odd){grid-column:1/-1}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip a{flex:0 0 72%;max-width:320px;scroll-snap-align:center;border-radius:var(--r);overflow:hidden;position:relative;display:block}
+.strip img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+.strip span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;color:#fff;font-weight:600;font-size:.9rem;background:linear-gradient(180deg,transparent,rgba(28,58,48,.8))}
+.tiles2{margin-top:22px}
 .tiles2 .tile svg{width:24px;height:24px}
 .tile.sos{background:var(--allarme-soft);border-color:#eec6bd;color:var(--allarme)}
 .tile.sos svg{color:var(--allarme)}
@@ -132,7 +143,7 @@ h2.grp svg{color:var(--acqua)}
 footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--muted);font-size:.82rem}
 footer p+p{margin-top:4px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--bosco);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;z-index:9}
-@media (min-width:560px){.tiles{grid-template-columns:repeat(4,1fr)}.chips{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:560px){.tiles{grid-template-columns:repeat(4,1fr)}.tiles.near{grid-template-columns:repeat(3,1fr)}.tiles.stay .tile:last-child:nth-child(3n+1){grid-column:auto;flex-direction:column;min-height:104px}.strip a{flex-basis:44%}.chips{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -365,15 +376,19 @@ V.home=function(){
   return '<div class="hero"><div class="wrap"><h1>Tenuta La Radicale</h1><p>'+L(T.tagline)+'</p></div></div><div class="wrap">'+wasteCard()+
   '<dl class="facts"><div><dt>Check-in</dt><dd>15:00</dd></div><div><dt>Check-out</dt><dd>10:00</dd></div><div><dt>'+L(T.pool)+'</dt><dd>9:30–13<small>15:30–19</small></dd></div></dl>'+
   '<div class="quick"><a class="btn fill" href="https://wa.me/'+HOST.wa+'" target="_blank" rel="noopener">'+ic("chat")+'WhatsApp</a>'+btnMap(MAP_HOME,it?"Indicazioni":"Directions")+'</div>'+
-  '<nav aria-label="Menu"><div class="tiles">'+SECTIONS.filter(function(s){return !WIDE[s[0]]&&s[0]!=="rifiuti"}).map(tile).join("")+'</div><div class="tiles2">'+SECTIONS.filter(function(s){return WIDE[s[0]]}).map(tile).join("")+'</div></nav></div>';
+  '<nav aria-label="Menu"><h2 class="sec">'+(it?"Il vostro soggiorno":"Your stay")+'</h2><div class="tiles stay">'+pick(STAY)+'</div>'+
+  '<h2 class="sec">'+(it?"Nei dintorni":"Around you")+'</h2><div class="tiles near">'+pick(NEAR)+'</div>'+
+  '<h2 class="sec">'+(it?"La tenuta":"The estate")+'</h2><div class="strip">'+[["casa.jpg",{it:"La tenuta",en:"The estate"}]].concat(ROOMS).map(function(r){return '<a href="#benvenuto"><img src="img/'+r[0]+'" alt="'+esc(L(r[1]))+'" loading="lazy" width="640" height="427"><span>'+esc(L(r[1]))+'</span></a>'}).join("")+'</div>'+
+  '<div class="tiles2">'+SECTIONS.filter(function(s){return WIDE[s[0]]}).map(tile).join("")+'</div></nav></div>';
 };
+var STAY=["benvenuto","check-in","wifi","regole","dotazioni","check-out","contatti"],NEAR=["arrivare","attivita","ristoranti","bar","spesa"];
+function pick(ids){return ids.map(function(id){return tile(SECTIONS.filter(function(s){return s[0]===id})[0])}).join("")}
 var WIDE={emergenza:1};
 function romeDay(){var d="Mon";try{d=new Date().toLocaleDateString("en-US",{timeZone:"Europe/Rome",weekday:"short"})}catch(e){}var i=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(d);return i<0?0:i}
 function wasteCard(){
   var it=lang==="it",d=romeDay();
-  return '<a class="waste" href="#rifiuti">'+ic("trash")+'<span><b>'+(it?"Raccolta differenziata":"Waste sorting")+'</b>'+(it?"A Subiaco è obbligatoria: separate sempre i rifiuti.":"Mandatory in Subiaco: please always sort your waste.")+
-  '<span class="pick"><span><i>'+(it?"Ritiro di oggi":"Collected today")+'</i>'+esc(L(WEEK[d][1]))+'</span><span><i>'+(it?"Ritiro di domani":"Collected tomorrow")+'</i>'+esc(L(WEEK[(d+1)%7][1]))+'</span></span>'+
-  '<em>'+(it?"Come differenziare":"How to sort")+' →</em></span></a>';
+  return '<a class="waste" href="#rifiuti" aria-label="'+(it?"Raccolta differenziata":"Waste sorting")+'">'+ic("trash")+
+  '<span class="pick"><span><i>'+(it?"Rifiuti · oggi":"Waste · today")+'</i>'+esc(L(WEEK[d][1]))+'</span><span><i>'+(it?"Domani":"Tomorrow")+'</i>'+esc(L(WEEK[(d+1)%7][1]))+'</span></span>'+ic("left").replace("<svg","<svg class=\"go\"")+'</a>';
 }
 function tile(s){return '<a class="tile'+(s[0]==="emergenza"?" sos":"")+'" href="#'+s[0]+'">'+ic(s[1])+'<span>'+esc(L(s[2]))+'</span></a>'}
 V.benvenuto=function(){
@@ -498,7 +513,7 @@ function render(){
   app.innerHTML=id==="home"?V.home():'<main class="wrap"><section>'+V[id]()+'</section></main>';
   back.hidden=id==="home";
   back.innerHTML=ic("left")+L(T.menu);
-  document.getElementById("brand").hidden=id!=="home"&&window.innerWidth<420;
+  document.getElementById("brand").hidden=id==="home"||window.innerWidth<420;
   [].forEach.call(document.querySelectorAll(".lang button"),function(b){b.setAttribute("aria-pressed",b.dataset.lang===lang)});
   document.getElementById("foot").innerHTML='<p>Tenuta La Radicale · Contrada Colle Affamato, 00028 Subiaco (RM)</p><p>'+(lang==="it"?"Codici identificativi":"Identification codes")+': Casa Padronale CIN IT058103B4IAYF9E7F · Casette Indipendenti CIN IT058103B4XYXHJV5S</p>';
 }
