@@ -65,8 +65,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:12px 6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--bosco);font-weight:600;font-size:.9rem;text-align:center;line-height:1.2}
 .tile svg{width:30px;height:30px;color:var(--acqua)}
 
-.tiles2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
-.tiles2 .tile{flex-direction:row;min-height:60px;padding:10px;text-align:left}
+.tiles2{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:8px}
+.tiles2 .tile{flex-direction:row;min-height:60px;padding:10px}
+.waste{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:16px;border-radius:var(--r);background:var(--bosco);color:#fff;text-decoration:none}
+.waste>svg{width:28px;height:28px;margin-top:2px}
+.waste>span{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.waste b{font:700 1.15rem var(--display)}
+.waste .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.waste .pick span{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;font-weight:600;font-size:.92rem;line-height:1.3}
+.waste .pick i{display:block;font-style:normal;font-weight:400;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;opacity:.8;margin-bottom:2px}
+.waste em{font-style:normal;font-weight:600;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
 .tiles2 .tile svg{width:24px;height:24px}
 .tile.sos{background:var(--allarme-soft);border-color:#eec6bd;color:var(--allarme)}
 .tile.sos svg{color:var(--allarme)}
@@ -110,6 +118,7 @@ ul.plain li+li{margin-top:6px}
 .week th,.week td{text-align:left;padding:7px 0;border-top:1px solid var(--line);vertical-align:top}
 .week tr:first-child th,.week tr:first-child td{border-top:0}
 .week th{width:7.5em;font-weight:600;color:var(--bosco)}
+.first0>h2:first-child{margin-top:0}
 h2.grp{display:flex;align-items:center;gap:8px}
 h2.grp svg{color:var(--acqua)}
 .sosrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -277,6 +286,12 @@ var SEE=[
  {n:"Cervara di Roma",d:{it:"Il borgo degli artisti, con la scalinata scolpita nella roccia.",en:"The artists' village, with its staircase carved into the rock."},a:{it:"Circa 9 km, 20 minuti in auto",en:"About 9 km, 20 minutes by car"},m:q("Cervara di Roma")},
  {n:"Tivoli",d:{it:"Villa d'Este e Villa Adriana, patrimonio UNESCO.",en:"Villa d'Este and Hadrian's Villa, UNESCO World Heritage sites."},a:{it:"Circa 35 km, 45 minuti in auto",en:"About 35 km, 45 minutes by car"},m:q("Villa d'Este Tivoli")}
 ];
+var WINTER=[
+ {n:{it:"Sci a Monte Livata",en:"Skiing at Monte Livata"},d:{it:"La stazione sciistica di Subiaco, sui Monti Simbruini: l'unica della provincia di Roma. Piste e impianti di risalita a Monna dell'Orso.",en:"Subiaco's ski area in the Simbruini mountains, the only one in the province of Rome. Slopes and lifts at Monna dell'Orso."},a:{it:"Circa 15 km da Subiaco, mezz'ora in auto",en:"About 15 km from Subiaco, half an hour by car"},m:q("Monte Livata Subiaco")},
+ {n:{it:"Maestro di sci",en:"Ski instructor"},d:{it:"A Monte Livata è disponibile un maestro di sci per lezioni individuali o di gruppo, anche per chi inizia. Scriveteci e vi mettiamo in contatto.",en:"A ski instructor is available at Monte Livata for private or group lessons, beginners included. Message us and we will put you in touch."},w:{it:"Chiedi a Mattia",en:"Ask Mattia"}},
+ {n:{it:"Neve per i bambini a Campo dell'Osso",en:"Snow fun for children at Campo dell'Osso"},d:{it:"Area dedicata alle famiglie con campo scuola, snowtubing e slittini.",en:"A family area with a beginners' slope, snow tubing and sledging."},m:q("Campo dell'Osso Subiaco")},
+ {n:{it:"Ciaspole e sci di fondo",en:"Snowshoeing and cross-country skiing"},d:{it:"Percorsi per le ciaspolate e piste battute per il fondo tra le faggete dei Monti Simbruini.",en:"Snowshoe routes and groomed cross-country tracks through the beech woods of the Simbruini mountains."},m:q("Campo dell'Osso Subiaco")}
+];
 var EAT=[
  {n:"Il Cantuccio",a:"Via Fabio Filzi, 38",h:"12:30–14:30 / 19:30–22:00",c:{it:"Chiuso il martedì",en:"Closed on Tuesdays"},p:"0774 83414",m:G+"uSW9PFxLyAQKEdbW6"},
  {n:"La Parata",a:"Via dei Monasteri, 40",h:"12:00–15:00 / 19:00–22:00",c:{it:"Aperto solo venerdì, sabato e domenica",en:"Open Friday, Saturday and Sunday only"},p:"0774 822748",m:G+"A63VcSjFz55Pwd4U9"},
@@ -335,7 +350,7 @@ function place(p){
   if(p.d)h+='<p>'+esc(L(p.d))+'</p>';
   var meta=[L(p.a),L(p.h),L(p.c)].filter(Boolean);
   if(meta.length)h+='<p class="meta">'+meta.map(esc).join('<br>')+'</p>';
-  h+='<div class="actions">'+(p.p?btnCall(p.p):"")+(p.m?btnMap(p.m):"")+'</div></article>';
+  h+='<div class="actions">'+(p.w?'<a class="btn fill" href="https://wa.me/'+HOST.wa+'" target="_blank" rel="noopener">'+ic("chat")+esc(L(p.w))+'</a>':"")+(p.p?btnCall(p.p):"")+(p.m?btnMap(p.m):"")+'</div></article>';
   return h;
 }
 function list(a){return '<div class="stack">'+a.map(place).join("")+'</div>'}
@@ -347,12 +362,19 @@ function kv(label,val){return '<div class="kv"><span>'+esc(label)+'</span><code>
 var V={};
 V.home=function(){
   var it=lang==="it";
-  return '<div class="hero"><div class="wrap"><h1>Tenuta La Radicale</h1><p>'+L(T.tagline)+'</p></div></div><div class="wrap">'+
+  return '<div class="hero"><div class="wrap"><h1>Tenuta La Radicale</h1><p>'+L(T.tagline)+'</p></div></div><div class="wrap">'+wasteCard()+
   '<dl class="facts"><div><dt>Check-in</dt><dd>15:00</dd></div><div><dt>Check-out</dt><dd>10:00</dd></div><div><dt>'+L(T.pool)+'</dt><dd>9:30–13<small>15:30–19</small></dd></div></dl>'+
   '<div class="quick"><a class="btn fill" href="https://wa.me/'+HOST.wa+'" target="_blank" rel="noopener">'+ic("chat")+'WhatsApp</a>'+btnMap(MAP_HOME,it?"Indicazioni":"Directions")+'</div>'+
-  '<nav aria-label="Menu"><div class="tiles">'+SECTIONS.filter(function(s){return !WIDE[s[0]]}).map(tile).join("")+'</div><div class="tiles2">'+SECTIONS.filter(function(s){return WIDE[s[0]]}).map(tile).join("")+'</div></nav></div>';
+  '<nav aria-label="Menu"><div class="tiles">'+SECTIONS.filter(function(s){return !WIDE[s[0]]&&s[0]!=="rifiuti"}).map(tile).join("")+'</div><div class="tiles2">'+SECTIONS.filter(function(s){return WIDE[s[0]]}).map(tile).join("")+'</div></nav></div>';
 };
-var WIDE={rifiuti:1,emergenza:1};
+var WIDE={emergenza:1};
+function romeDay(){var d="Mon";try{d=new Date().toLocaleDateString("en-US",{timeZone:"Europe/Rome",weekday:"short"})}catch(e){}var i=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(d);return i<0?0:i}
+function wasteCard(){
+  var it=lang==="it",d=romeDay();
+  return '<a class="waste" href="#rifiuti">'+ic("trash")+'<span><b>'+(it?"Raccolta differenziata":"Waste sorting")+'</b>'+(it?"A Subiaco è obbligatoria: separate sempre i rifiuti.":"Mandatory in Subiaco: please always sort your waste.")+
+  '<span class="pick"><span><i>'+(it?"Ritiro di oggi":"Collected today")+'</i>'+esc(L(WEEK[d][1]))+'</span><span><i>'+(it?"Ritiro di domani":"Collected tomorrow")+'</i>'+esc(L(WEEK[(d+1)%7][1]))+'</span></span>'+
+  '<em>'+(it?"Come differenziare":"How to sort")+' →</em></span></a>';
+}
 function tile(s){return '<a class="tile'+(s[0]==="emergenza"?" sos":"")+'" href="#'+s[0]+'">'+ic(s[1])+'<span>'+esc(L(s[2]))+'</span></a>'}
 V.benvenuto=function(){
   return '<img class="photo" src="img/casa.jpg" alt="Tenuta La Radicale" width="800" height="600">'+
@@ -398,8 +420,11 @@ V.dotazioni=function(){
 };
 V.attivita=function(){
   var it=lang==="it";
-  return head("attivita",{it:"Monasteri, borghi e fiume: il meglio a pochi minuti dalla tenuta. Gli orari possono cambiare, verificateli prima di partire.",en:"Monasteries, villages and the river: the best within minutes of the estate. Opening hours can change, so check before you go."})+
-  '<h2 style="margin-top:0">'+(it?"A Subiaco":"In Subiaco")+'</h2>'+list(SEE.slice(0,4))+'<h2>'+(it?"Nei dintorni":"Nearby")+'</h2>'+list(SEE.slice(4));
+  var h=head("attivita",{it:"Monasteri, borghi, fiume e neve: il meglio a pochi minuti dalla tenuta. Gli orari possono cambiare, verificateli prima di partire.",en:"Monasteries, villages, the river and the snow: the best within minutes of the estate. Opening hours can change, so check before you go."});
+  var m=new Date().getMonth()+1,cold=m>=11||m<=3;
+  var winter='<h2>'+(it?"D'inverno":"In winter")+'</h2>'+list(WINTER)+'<p class="note" style="margin-top:10px">'+(it?"Prima di salire controllate neve e apertura degli impianti. In inverno servono gomme invernali o catene a bordo.":"Before driving up, check snow conditions and whether the lifts are open. In winter you need winter tyres or snow chains on board.")+'</p>';
+  var rest='<h2>'+(it?"A Subiaco":"In Subiaco")+'</h2>'+list(SEE.slice(0,4))+'<h2>'+(it?"Nei dintorni":"Nearby")+'</h2>'+list(SEE.slice(4));
+  return h+'<div class="first0">'+(cold?winter+rest:rest+winter)+'</div>';
 };
 V.ristoranti=function(){
   var it=lang==="it";
